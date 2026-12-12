@@ -8,3 +8,19 @@
 # Block-editor project saves (M22): user data, not source — the demo is in-code.
 # (The editor can save anywhere; this ignores the conventional in-repo spot.)
 /saves/
+
+# Web export build output (rebuild from export_presets.cfg)
+/out/
+/*.zip
+/scratch.html
+/scratch.js
+/scratch.wasm
+/scratch.pck
+/scratch.png
+/scratch.png.import
+/scratch.icon.png
+/scratch.icon.png.import
+/scratch.apple-touch-icon.png
+/scratch.apple-touch-icon.png.import
+/scratch.audio.worklet.js
+/scratch.audio.position.worklet.js

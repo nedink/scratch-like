@@ -1,5 +1,6 @@
 {
 	"background": "#87ceebff",
+	"block_colors": {},
 	"grid": {
 		"color": "#87cefa59",
 		"show": true,
@@ -18,15 +19,103 @@
 						"body": [
 							{
 								"inputs": {
-									"name": "px",
-									"value": 40.0
+									"body": [
+										{
+											"inputs": {
+												"steps": 10
+											},
+											"opcode": "move_steps"
+										}
+									]
 								},
-								"opcode": "set_var"
+								"opcode": "forever"
+							}
+						]
+					},
+					"opcode": "when_flag_clicked"
+				},
+				{
+					"inputs": {
+						"name": "px",
+						"value": 40.0
+					},
+					"opcode": "set_var"
+				},
+				{
+					"inputs": {
+						"name": "py",
+						"value": 304.0
+					},
+					"opcode": "set_var"
+				},
+				{
+					"inputs": {
+						"name": "vx",
+						"value": 0.0
+					},
+					"opcode": "set_var"
+				},
+				{
+					"inputs": {
+						"name": "vy",
+						"value": 0.0
+					},
+					"opcode": "set_var"
+				},
+				{
+					"inputs": {
+						"name": "on_ground",
+						"value": 0.0
+					},
+					"opcode": "set_var"
+				},
+				{
+					"inputs": {
+						"x": {
+							"inputs": {
+								"name": "px"
 							},
+							"opcode": "variable"
+						},
+						"y": {
+							"inputs": {
+								"name": "py"
+							},
+							"opcode": "variable"
+						}
+					},
+					"opcode": "set_camera"
+				},
+				{
+					"inputs": {
+						"x": {
+							"inputs": {
+								"name": "px"
+							},
+							"opcode": "variable"
+						},
+						"y": {
+							"inputs": {
+								"name": "py"
+							},
+							"opcode": "variable"
+						}
+					},
+					"opcode": "go_to"
+				},
+				{
+					"inputs": {
+						"name": "Player"
+					},
+					"opcode": "camera_follow"
+				},
+				{
+					"inputs": {
+						"body": [
 							{
 								"inputs": {
-									"name": "py",
-									"value": 304.0
+									"name": "on_ground",
+									"value": 0.0
 								},
 								"opcode": "set_var"
 							},
@@ -39,34 +128,118 @@
 							},
 							{
 								"inputs": {
-									"name": "vy",
-									"value": 0.0
-								},
-								"opcode": "set_var"
-							},
-							{
-								"inputs": {
-									"name": "on_ground",
-									"value": 0.0
-								},
-								"opcode": "set_var"
-							},
-							{
-								"inputs": {
-									"x": {
+									"body": [
+										{
+											"inputs": {
+												"name": "vx",
+												"value": 4.0
+											},
+											"opcode": "set_var"
+										}
+									],
+									"condition": {
 										"inputs": {
-											"name": "px"
+											"key": "Right"
 										},
-										"opcode": "variable"
-									},
-									"y": {
-										"inputs": {
-											"name": "py"
-										},
-										"opcode": "variable"
+										"opcode": "key_pressed?"
 									}
 								},
-								"opcode": "set_camera"
+								"opcode": "if"
+							},
+							{
+								"inputs": {
+									"body": [
+										{
+											"inputs": {
+												"name": "vx",
+												"value": -4.0
+											},
+											"opcode": "set_var"
+										}
+									],
+									"condition": {
+										"inputs": {
+											"key": "Left"
+										},
+										"opcode": "key_pressed?"
+									}
+								},
+								"opcode": "if"
+							},
+							{
+								"inputs": {
+									"name": "px",
+									"value": {
+										"inputs": {
+											"a": {
+												"inputs": {
+													"name": "px"
+												},
+												"opcode": "variable"
+											},
+											"b": {
+												"inputs": {
+													"name": "vx"
+												},
+												"opcode": "variable"
+											}
+										},
+										"opcode": "add"
+									}
+								},
+								"opcode": "set_var"
+							},
+							{
+								"inputs": {
+									"body": [
+										{
+											"inputs": {
+												"name": "px",
+												"value": 8.0
+											},
+											"opcode": "set_var"
+										}
+									],
+									"condition": {
+										"inputs": {
+											"a": {
+												"inputs": {
+													"name": "px"
+												},
+												"opcode": "variable"
+											},
+											"b": 8.0
+										},
+										"opcode": "less_than"
+									}
+								},
+								"opcode": "if"
+							},
+							{
+								"inputs": {
+									"body": [
+										{
+											"inputs": {
+												"name": "px",
+												"value": 472.0
+											},
+											"opcode": "set_var"
+										}
+									],
+									"condition": {
+										"inputs": {
+											"a": {
+												"inputs": {
+													"name": "px"
+												},
+												"opcode": "variable"
+											},
+											"b": 472.0
+										},
+										"opcode": "greater_than"
+									}
+								},
+								"opcode": "if"
 							},
 							{
 								"inputs": {
@@ -87,67 +260,7 @@
 							},
 							{
 								"inputs": {
-									"name": "Player"
-								},
-								"opcode": "camera_follow"
-							},
-							{
-								"inputs": {
 									"body": [
-										{
-											"inputs": {
-												"name": "on_ground",
-												"value": 0.0
-											},
-											"opcode": "set_var"
-										},
-										{
-											"inputs": {
-												"name": "vx",
-												"value": 0.0
-											},
-											"opcode": "set_var"
-										},
-										{
-											"inputs": {
-												"body": [
-													{
-														"inputs": {
-															"name": "vx",
-															"value": 4.0
-														},
-														"opcode": "set_var"
-													}
-												],
-												"condition": {
-													"inputs": {
-														"key": "Right"
-													},
-													"opcode": "key_pressed?"
-												}
-											},
-											"opcode": "if"
-										},
-										{
-											"inputs": {
-												"body": [
-													{
-														"inputs": {
-															"name": "vx",
-															"value": -4.0
-														},
-														"opcode": "set_var"
-													}
-												],
-												"condition": {
-													"inputs": {
-														"key": "Left"
-													},
-													"opcode": "key_pressed?"
-												}
-											},
-											"opcode": "if"
-										},
 										{
 											"inputs": {
 												"name": "px",
@@ -166,62 +279,10 @@
 															"opcode": "variable"
 														}
 													},
-													"opcode": "add"
+													"opcode": "subtract"
 												}
 											},
 											"opcode": "set_var"
-										},
-										{
-											"inputs": {
-												"body": [
-													{
-														"inputs": {
-															"name": "px",
-															"value": 8.0
-														},
-														"opcode": "set_var"
-													}
-												],
-												"condition": {
-													"inputs": {
-														"a": {
-															"inputs": {
-																"name": "px"
-															},
-															"opcode": "variable"
-														},
-														"b": 8.0
-													},
-													"opcode": "less_than"
-												}
-											},
-											"opcode": "if"
-										},
-										{
-											"inputs": {
-												"body": [
-													{
-														"inputs": {
-															"name": "px",
-															"value": 472.0
-														},
-														"opcode": "set_var"
-													}
-												],
-												"condition": {
-													"inputs": {
-														"a": {
-															"inputs": {
-																"name": "px"
-															},
-															"opcode": "variable"
-														},
-														"b": 472.0
-													},
-													"opcode": "greater_than"
-												}
-											},
-											"opcode": "if"
 										},
 										{
 											"inputs": {
@@ -239,122 +300,122 @@
 												}
 											},
 											"opcode": "go_to"
-										},
-										{
-											"inputs": {
-												"body": [
-													{
+										}
+									],
+									"condition": {
+										"inputs": {
+											"a": {
+												"inputs": {
+													"name": "Ground"
+												},
+												"opcode": "touching_sprite?"
+											},
+											"b": {
+												"inputs": {
+													"a": {
 														"inputs": {
-															"name": "px",
-															"value": {
+															"name": "Wall"
+														},
+														"opcode": "touching_sprite?"
+													},
+													"b": {
+														"inputs": {
+															"a": {
+																"inputs": {
+																	"name": "Plat1"
+																},
+																"opcode": "touching_sprite?"
+															},
+															"b": {
 																"inputs": {
 																	"a": {
 																		"inputs": {
-																			"name": "px"
+																			"name": "Plat2"
 																		},
-																		"opcode": "variable"
+																		"opcode": "touching_sprite?"
 																	},
 																	"b": {
 																		"inputs": {
-																			"name": "vx"
+																			"name": "Plat3"
 																		},
-																		"opcode": "variable"
+																		"opcode": "touching_sprite?"
 																	}
 																},
-																"opcode": "subtract"
+																"opcode": "or"
 															}
 														},
-														"opcode": "set_var"
-													},
-													{
-														"inputs": {
-															"x": {
-																"inputs": {
-																	"name": "px"
-																},
-																"opcode": "variable"
-															},
-															"y": {
-																"inputs": {
-																	"name": "py"
-																},
-																"opcode": "variable"
-															}
-														},
-														"opcode": "go_to"
+														"opcode": "or"
 													}
-												],
-												"condition": {
-													"inputs": {
-														"a": {
-															"inputs": {
-																"name": "Ground"
-															},
-															"opcode": "touching_sprite?"
-														},
-														"b": {
-															"inputs": {
-																"a": {
-																	"inputs": {
-																		"name": "Wall"
-																	},
-																	"opcode": "touching_sprite?"
-																},
-																"b": {
-																	"inputs": {
-																		"a": {
-																			"inputs": {
-																				"name": "Plat1"
-																			},
-																			"opcode": "touching_sprite?"
-																		},
-																		"b": {
-																			"inputs": {
-																				"a": {
-																					"inputs": {
-																						"name": "Plat2"
-																					},
-																					"opcode": "touching_sprite?"
-																				},
-																				"b": {
-																					"inputs": {
-																						"name": "Plat3"
-																					},
-																					"opcode": "touching_sprite?"
-																				}
-																			},
-																			"opcode": "or"
-																		}
-																	},
-																	"opcode": "or"
-																}
-															},
-															"opcode": "or"
-														}
-													},
-													"opcode": "or"
-												}
-											},
-											"opcode": "if"
+												},
+												"opcode": "or"
+											}
 										},
-										{
-											"inputs": {
-												"name": "vy",
-												"value": {
-													"inputs": {
-														"a": {
-															"inputs": {
-																"name": "vy"
-															},
-															"opcode": "variable"
-														},
-														"b": 1.0
-													},
-													"opcode": "add"
-												}
+										"opcode": "or"
+									}
+								},
+								"opcode": "if"
+							},
+							{
+								"inputs": {
+									"name": "vy",
+									"value": {
+										"inputs": {
+											"a": {
+												"inputs": {
+													"name": "vy"
+												},
+												"opcode": "variable"
 											},
-											"opcode": "set_var"
+											"b": 1.0
 										},
+										"opcode": "add"
+									}
+								},
+								"opcode": "set_var"
+							},
+							{
+								"inputs": {
+									"name": "py",
+									"value": {
+										"inputs": {
+											"a": {
+												"inputs": {
+													"name": "py"
+												},
+												"opcode": "variable"
+											},
+											"b": {
+												"inputs": {
+													"name": "vy"
+												},
+												"opcode": "variable"
+											}
+										},
+										"opcode": "add"
+									}
+								},
+								"opcode": "set_var"
+							},
+							{
+								"inputs": {
+									"x": {
+										"inputs": {
+											"name": "px"
+										},
+										"opcode": "variable"
+									},
+									"y": {
+										"inputs": {
+											"name": "py"
+										},
+										"opcode": "variable"
+									}
+								},
+								"opcode": "go_to"
+							},
+							{
+								"inputs": {
+									"body": [
 										{
 											"inputs": {
 												"name": "py",
@@ -373,8 +434,41 @@
 															"opcode": "variable"
 														}
 													},
-													"opcode": "add"
+													"opcode": "subtract"
 												}
+											},
+											"opcode": "set_var"
+										},
+										{
+											"inputs": {
+												"body": [
+													{
+														"inputs": {
+															"name": "on_ground",
+															"value": 1.0
+														},
+														"opcode": "set_var"
+													}
+												],
+												"condition": {
+													"inputs": {
+														"a": {
+															"inputs": {
+																"name": "vy"
+															},
+															"opcode": "variable"
+														},
+														"b": 0.0
+													},
+													"opcode": "greater_than"
+												}
+											},
+											"opcode": "if"
+										},
+										{
+											"inputs": {
+												"name": "vy",
+												"value": 0.0
 											},
 											"opcode": "set_var"
 										},
@@ -394,257 +488,183 @@
 												}
 											},
 											"opcode": "go_to"
-										},
-										{
-											"inputs": {
-												"body": [
-													{
+										}
+									],
+									"condition": {
+										"inputs": {
+											"a": {
+												"inputs": {
+													"name": "Ground"
+												},
+												"opcode": "touching_sprite?"
+											},
+											"b": {
+												"inputs": {
+													"a": {
 														"inputs": {
-															"name": "py",
-															"value": {
+															"name": "Wall"
+														},
+														"opcode": "touching_sprite?"
+													},
+													"b": {
+														"inputs": {
+															"a": {
+																"inputs": {
+																	"name": "Plat1"
+																},
+																"opcode": "touching_sprite?"
+															},
+															"b": {
 																"inputs": {
 																	"a": {
 																		"inputs": {
-																			"name": "py"
+																			"name": "Plat2"
 																		},
-																		"opcode": "variable"
+																		"opcode": "touching_sprite?"
 																	},
 																	"b": {
 																		"inputs": {
-																			"name": "vy"
+																			"name": "Plat3"
 																		},
-																		"opcode": "variable"
+																		"opcode": "touching_sprite?"
 																	}
 																},
-																"opcode": "subtract"
+																"opcode": "or"
 															}
 														},
-														"opcode": "set_var"
-													},
-													{
-														"inputs": {
-															"body": [
-																{
-																	"inputs": {
-																		"name": "on_ground",
-																		"value": 1.0
-																	},
-																	"opcode": "set_var"
-																}
-															],
-															"condition": {
-																"inputs": {
-																	"a": {
-																		"inputs": {
-																			"name": "vy"
-																		},
-																		"opcode": "variable"
-																	},
-																	"b": 0.0
-																},
-																"opcode": "greater_than"
-															}
-														},
-														"opcode": "if"
-													},
-													{
-														"inputs": {
-															"name": "vy",
-															"value": 0.0
-														},
-														"opcode": "set_var"
-													},
-													{
-														"inputs": {
-															"x": {
-																"inputs": {
-																	"name": "px"
-																},
-																"opcode": "variable"
-															},
-															"y": {
-																"inputs": {
-																	"name": "py"
-																},
-																"opcode": "variable"
-															}
-														},
-														"opcode": "go_to"
+														"opcode": "or"
 													}
-												],
-												"condition": {
-													"inputs": {
-														"a": {
-															"inputs": {
-																"name": "Ground"
-															},
-															"opcode": "touching_sprite?"
-														},
-														"b": {
-															"inputs": {
-																"a": {
-																	"inputs": {
-																		"name": "Wall"
-																	},
-																	"opcode": "touching_sprite?"
-																},
-																"b": {
-																	"inputs": {
-																		"a": {
-																			"inputs": {
-																				"name": "Plat1"
-																			},
-																			"opcode": "touching_sprite?"
-																		},
-																		"b": {
-																			"inputs": {
-																				"a": {
-																					"inputs": {
-																						"name": "Plat2"
-																					},
-																					"opcode": "touching_sprite?"
-																				},
-																				"b": {
-																					"inputs": {
-																						"name": "Plat3"
-																					},
-																					"opcode": "touching_sprite?"
-																				}
-																			},
-																			"opcode": "or"
-																		}
-																	},
-																	"opcode": "or"
-																}
-															},
-															"opcode": "or"
-														}
-													},
-													"opcode": "or"
-												}
-											},
-											"opcode": "if"
+												},
+												"opcode": "or"
+											}
 										},
-										{
-											"inputs": {
-												"body": [
-													{
-														"inputs": {
-															"name": "vy",
-															"value": -12.0
-														},
-														"opcode": "set_var"
-													},
-													{
-														"inputs": {
-															"name": "on_ground",
-															"value": 0.0
-														},
-														"opcode": "set_var"
-													}
-												],
-												"condition": {
-													"inputs": {
-														"a": {
-															"inputs": {
-																"a": {
-																	"inputs": {
-																		"name": "on_ground"
-																	},
-																	"opcode": "variable"
-																},
-																"b": 1.0
-															},
-															"opcode": "equals"
-														},
-														"b": {
-															"inputs": {
-																"key": "Up"
-															},
-															"opcode": "key_pressed?"
-														}
-													},
-													"opcode": "and"
-												}
-											},
-											"opcode": "if"
-										},
-										{
-											"inputs": {
-												"body": [
-													{
-														"inputs": {
-															"name": "px",
-															"value": 40.0
-														},
-														"opcode": "set_var"
-													},
-													{
-														"inputs": {
-															"name": "py",
-															"value": 304.0
-														},
-														"opcode": "set_var"
-													},
-													{
-														"inputs": {
-															"name": "vy",
-															"value": 0.0
-														},
-														"opcode": "set_var"
-													},
-													{
-														"inputs": {
-															"x": {
-																"inputs": {
-																	"name": "px"
-																},
-																"opcode": "variable"
-															},
-															"y": {
-																"inputs": {
-																	"name": "py"
-																},
-																"opcode": "variable"
-															}
-														},
-														"opcode": "go_to"
-													}
-												],
-												"condition": {
-													"inputs": {
-														"side": "bottom"
-													},
-													"opcode": "touching_edge?"
-												}
-											},
-											"opcode": "if"
-										},
-										{
-											"inputs": {
-												"body": [
-													{
-														"inputs": {
-															"name": "won",
-															"value": 1.0
-														},
-														"opcode": "set_var"
-													}
-												],
-												"condition": {
-													"inputs": {
-														"name": "Goal"
-													},
-													"opcode": "touching_sprite?"
-												}
-											},
-											"opcode": "if"
-										}
-									]
+										"opcode": "or"
+									}
 								},
-								"opcode": "forever"
+								"opcode": "if"
+							},
+							{
+								"inputs": {
+									"body": [
+										{
+											"inputs": {
+												"name": "vy",
+												"value": -12.0
+											},
+											"opcode": "set_var"
+										},
+										{
+											"inputs": {
+												"name": "on_ground",
+												"value": 0.0
+											},
+											"opcode": "set_var"
+										}
+									],
+									"condition": {
+										"inputs": {
+											"a": {
+												"inputs": {
+													"a": {
+														"inputs": {
+															"name": "on_ground"
+														},
+														"opcode": "variable"
+													},
+													"b": 1.0
+												},
+												"opcode": "equals"
+											},
+											"b": {
+												"inputs": {
+													"key": "Up"
+												},
+												"opcode": "key_pressed?"
+											}
+										},
+										"opcode": "and"
+									}
+								},
+								"opcode": "if"
+							},
+							{
+								"inputs": {
+									"body": [
+										{
+											"inputs": {
+												"name": "px",
+												"value": 40.0
+											},
+											"opcode": "set_var"
+										},
+										{
+											"inputs": {
+												"name": "py",
+												"value": 304.0
+											},
+											"opcode": "set_var"
+										},
+										{
+											"inputs": {
+												"name": "vy",
+												"value": 0.0
+											},
+											"opcode": "set_var"
+										},
+										{
+											"inputs": {
+												"x": {
+													"inputs": {
+														"name": "px"
+													},
+													"opcode": "variable"
+												},
+												"y": {
+													"inputs": {
+														"name": "py"
+													},
+													"opcode": "variable"
+												}
+											},
+											"opcode": "go_to"
+										}
+									],
+									"condition": {
+										"inputs": {
+											"side": "bottom"
+										},
+										"opcode": "touching_edge?"
+									}
+								},
+								"opcode": "if"
+							},
+							{
+								"inputs": {
+									"body": [
+										{
+											"inputs": {
+												"name": "won",
+												"value": 1.0
+											},
+											"opcode": "set_var"
+										}
+									],
+									"condition": {
+										"inputs": {
+											"name": "Goal"
+										},
+										"opcode": "touching_sprite?"
+									}
+								},
+								"opcode": "if"
 							}
 						]
+					},
+					"opcode": "forever"
+				},
+				{
+					"inputs": {
+						"body": []
 					},
 					"opcode": "when_flag_clicked"
 				}
@@ -714,23 +734,27 @@
 												"body": [
 													{
 														"inputs": {
-															"by": 1.0,
-															"name": "score"
+															"body": [
+																{
+																	"inputs": {
+																		"x": {
+																			"inputs": {
+																				"name": "Player"
+																			},
+																			"opcode": "x_position_of"
+																		},
+																		"y": {
+																			"inputs": {
+																				"name": "Player"
+																			},
+																			"opcode": "y_position_of"
+																		}
+																	},
+																	"opcode": "go_to"
+																}
+															]
 														},
-														"opcode": "change_var"
-													},
-													{
-														"inputs": {
-															"x": -200.0,
-															"y": -200.0
-														},
-														"opcode": "go_to"
-													},
-													{
-														"inputs": {
-															"mode": "this script"
-														},
-														"opcode": "stop"
+														"opcode": "forever"
 													}
 												],
 												"condition": {
@@ -749,6 +773,38 @@
 						]
 					},
 					"opcode": "when_flag_clicked"
+				},
+				{
+					"inputs": {
+						"by": 1.0,
+						"name": "score"
+					},
+					"opcode": "change_var"
+				},
+				{
+					"inputs": {
+						"x": {
+							"inputs": {},
+							"opcode": "x_position"
+						},
+						"y": {
+							"inputs": {
+								"a": {
+									"inputs": {},
+									"opcode": "y_position"
+								},
+								"b": 10
+							},
+							"opcode": "add"
+						}
+					},
+					"opcode": "go_to"
+				},
+				{
+					"inputs": {
+						"mode": "this script"
+					},
+					"opcode": "stop"
 				}
 			],
 			"w": 16.0,

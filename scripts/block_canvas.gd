@@ -2118,6 +2118,7 @@ func _first_slot_key(block: Dictionary, skip := "") -> String:
 		if key != "body" and key != skip and inputs.has(key):
 			return key
 		i = c + 1
+	return ""
 
 
 ## Build the shared fuzzy block picker once — a PopupPanel with a search LineEdit over a results ItemList

@@ -1,0 +1,244 @@
+{
+	"background": "#000000ff",
+	"block_colors": {},
+	"grid": {
+		"color": "#87cefa59",
+		"show": true,
+		"snap": true,
+		"step": 8.0
+	},
+	"lists": [
+		{
+			"items": [],
+			"name": "snake pos x",
+			"scope": "global"
+		},
+		{
+			"items": [],
+			"name": "snake pos y",
+			"scope": "global"
+		}
+	],
+	"scripts": [
+		{
+			"color": "#ffffff",
+			"h": 16.0,
+			"name": "Player",
+			"script": [
+				{
+					"inputs": {
+						"body": [
+							{
+								"inputs": {
+									"name": "snake length",
+									"value": 3.0
+								},
+								"opcode": "set_var"
+							},
+							{
+								"inputs": {
+									"name": "snake index",
+									"value": 0.0
+								},
+								"opcode": "set_var"
+							},
+							{
+								"inputs": {
+									"name": "Player"
+								},
+								"opcode": "camera_follow"
+							},
+							{
+								"inputs": {
+									"body": []
+								},
+								"opcode": "forever"
+							}
+						]
+					},
+					"opcode": "when_flag_clicked"
+				},
+				{
+					"inputs": {
+						"easing": "linear",
+						"name": {
+							"inputs": {},
+							"opcode": "x_position"
+						},
+						"seconds": 1,
+						"value": 100
+					},
+					"opcode": "animate"
+				},
+				{
+					"inputs": {
+						"index": {
+							"inputs": {
+								"a": {
+									"inputs": {
+										"name": "snake index"
+									},
+									"opcode": "variable"
+								},
+								"b": 0
+							},
+							"opcode": "subtract"
+						},
+						"list": "snake pos x"
+					},
+					"opcode": "list_item"
+				},
+				{
+					"inputs": {
+						"x": {
+							"inputs": {
+								"index": {
+									"inputs": {
+										"name": "snake index"
+									},
+									"opcode": "variable"
+								},
+								"list": "snake pos x"
+							},
+							"opcode": "list_item"
+						},
+						"y": 0
+					},
+					"opcode": "go_to"
+				},
+				{
+					"inputs": {
+						"target": "myself"
+					},
+					"opcode": "create_clone"
+				},
+				{
+					"inputs": {
+						"body": [
+							{
+								"inputs": {
+									"name": "last pressed",
+									"value": 0
+								},
+								"opcode": "set_var"
+							},
+							{
+								"inputs": {
+									"body": [
+										{
+											"inputs": {
+												"body": [
+													{
+														"inputs": {
+															"name": "last pressed",
+															"value": 0
+														},
+														"opcode": "set_var"
+													}
+												],
+												"condition": {
+													"inputs": {
+														"key": "up"
+													},
+													"opcode": "key_pressed?"
+												}
+											},
+											"opcode": "if"
+										},
+										{
+											"inputs": {
+												"body": [
+													{
+														"inputs": {
+															"name": "last pressed",
+															"value": 1
+														},
+														"opcode": "set_var"
+													}
+												],
+												"condition": {
+													"inputs": {
+														"key": "down"
+													},
+													"opcode": "key_pressed?"
+												}
+											},
+											"opcode": "if"
+										},
+										{
+											"inputs": {
+												"body": [
+													{
+														"inputs": {
+															"name": "last pressed",
+															"value": 2
+														},
+														"opcode": "set_var"
+													}
+												],
+												"condition": {
+													"inputs": {
+														"key": "left"
+													},
+													"opcode": "key_pressed?"
+												}
+											},
+											"opcode": "if"
+										},
+										{
+											"inputs": {
+												"body": [
+													{
+														"inputs": {
+															"name": "last pressed",
+															"value": 3
+														},
+														"opcode": "set_var"
+													}
+												],
+												"condition": {
+													"inputs": {
+														"key": "right"
+													},
+													"opcode": "key_pressed?"
+												}
+											},
+											"opcode": "if"
+										}
+									]
+								},
+								"opcode": "forever"
+							}
+						]
+					},
+					"opcode": "when_flag_clicked"
+				}
+			],
+			"w": 16.0,
+			"x": 240.0,
+			"y": 176.0
+		}
+	],
+	"variables": [
+		{
+			"name": "snake length",
+			"scope": "global",
+			"value": 0.0
+		},
+		{
+			"name": "snake index",
+			"scope": "Player",
+			"value": 0.0
+		},
+		{
+			"name": "snake size",
+			"scope": "global",
+			"value": 0.0
+		},
+		{
+			"name": "last pressed",
+			"scope": "global",
+			"value": 0
+		}
+	]
+}
